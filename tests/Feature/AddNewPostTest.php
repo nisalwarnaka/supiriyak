@@ -13,29 +13,29 @@ class AddNewPostTest extends TestCase
      * A basic feature test example.
      */
 
-    use RefreshDatabase;
+    //use RefreshDatabase;
 
-   public function test_add_new_post():void
-   {
-       $Data = AddNewPost::factory()->create()->toArray();
+    public function test_add_new_post():void
+    {
+        $Data = AddNewPost::factory()->create()->toArray();
 
-       $response = $this->postJson('/api/add-new-post', $Data);
+        $response = $this->postJson('/api/add-new-post', $Data);
 
-       $response->assertStatus(201)->assertJson(['message'=>'Advertisement is successfully created']);
+        $response->assertStatus(201)->assertJson(['message'=>'Advertisement is successfully created']);
 
-       $this->assertDatabaseHas('add_new_posts',[
-           'vehicle_category'=> $Data['vehicle_category'],
-           'vehicle_type'=> $Data['vehicle_type'],
-           'vehicle_brand'=> $Data['vehicle_brand'],
-           'vehicle_model'=> $Data['vehicle_model'],
-           'manufacture_year'=> $Data['manufacture_year'],
-           'register_year'=> $Data['register_year'],
-           'register_number'=> $Data['register_number'],
-           'mileage'=> $Data['mileage'],
-           'previous_owners_count'=> $Data['previous_owners_count'],
-           'document_type'=> $Data['document_type'],
-       ]);
+        $this->assertDatabaseHas('add_new_posts',[
+            'vehicle_category'=> $Data['vehicle_category'],
+            'vehicle_type'=> $Data['vehicle_type'],
+            'vehicle_brand'=> $Data['vehicle_brand'],
+            'vehicle_model'=> $Data['vehicle_model'],
+            'manufacture_year'=> $Data['manufacture_year'],
+            'register_year'=> $Data['register_year'],
+            'register_number'=> $Data['register_number'],
+            'mileage'=> $Data['mileage'],
+            'previous_owners_count'=> $Data['previous_owners_count'],
+            'document_type'=> $Data['document_type'],
+        ]);
 
 
-   }
+    }
 }
