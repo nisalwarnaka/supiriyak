@@ -24,8 +24,9 @@ class AddNewUserRequest extends FormRequest
         return [
             'first_name'=>'required|string|max:255',
             'last_name'=>'required|string|max:255',
-            'email'=>'required|string|email|max:255|unique:add_new_users',
-            'phone_number'=>'required|string|max:190|unique:add_new_users',
+            'email'=>'required|string|email|max:255',
+            'password'=>'required|string',
+            'phone_number'=>'required|string|max:190',
             'location'=>'required|string|max:255',
             'city'=>'required|string|max:255',
         ];

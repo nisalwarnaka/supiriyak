@@ -19,9 +19,10 @@ class AddNewUserFactory extends Factory
         return [
             'first_name'=>$this->faker->firstName(),
             'last_name'=>$this->faker->lastName(),
-            'email'=>$this->faker->unique()->safeEmail(),
+            'email'=>$this->faker->unique()->email(),
+            'password'=>$this->faker->password(minLength: 8),
             'phone_number'=>$this->faker->phoneNumber(),
-            'location'=>$this->faker->address(),
+            'location'=>$this->faker->word(),
             'city'=>$this->faker->city(),
         ];
     }
