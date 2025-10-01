@@ -14,7 +14,9 @@ class AddNewPostController extends Controller
     {
         $AllDataAddNewPost = $request->validated();
 
-      if(AddNewPost::where('vehicle_model','car' )->exists())
+        $isExisting = AddNewPost::where('register_number', $AllDataAddNewPost['register_number'])->exists();
+
+      if($isExisting)
       {
           return response()->json(['message' => 'This Vehicle is already registered with this register_number'], 409);
       }

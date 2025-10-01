@@ -21,12 +21,4 @@ class AddNewPost extends Model
         'mileage',
         'previous_owners_count',
         'document_type'];
-
-    public static function where(string $string, mixed $register_number)
-    {
-    }
-
-    public static function create(array $array)
-    {
-    }
 }

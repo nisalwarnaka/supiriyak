@@ -13,11 +13,11 @@ class AddNewPostTest extends TestCase
      * A basic feature test example.
      */
 
-    //use RefreshDatabase;
+    use RefreshDatabase;
 
     public function test_add_new_post():void
     {
-        $Data = AddNewPost::factory()->create()->toArray();
+        $Data = AddNewPost::factory()->make()->toArray();
 
         $response = $this->postJson('/api/add-new-post', $Data);
 
