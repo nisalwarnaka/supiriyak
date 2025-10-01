@@ -38,4 +38,14 @@ class AddNewPostTest extends TestCase
 
 
     }
+
+    public function test_add_new_post_with_same_data():void
+    {
+        $data = AddNewPost::factory()->create()->toArray();
+
+        $response = $this->postJson('/api/add-new-post', $data);
+
+        $response->assertStatus(409)->assertJson(['message'=>'This Vehicle is already registered with this register_number']);
+
+    }
 }
