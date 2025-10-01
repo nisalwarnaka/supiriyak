@@ -11,7 +11,7 @@ class AddNewPostRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,16 @@ class AddNewPostRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'vehicle_category' => ['required','string','max:255'],
+            'vehicle_type' => ['required','string','max:255'],
+            'vehicle_brand' => ['required','string','max:255'],
+            'vehicle_model' => ['required','string','max:255'],
+            'manufacture_year' => ['required','date'],
+            'register_year' => ['required','date'],
+            'register_number' => ['required','string','max:255'],
+            'mileage' => ['required','integer'],
+            'previous_owners_count' => ['required','integer'],
+            'document_type' => ['required','string','max:255'],
         ];
     }
 }
